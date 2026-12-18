@@ -41,6 +41,7 @@ Apply every relevant guide, including when scenarios overlap:
 
 - **Historical runs** — Before organizing server or cluster snapshots, reconstructing historical steps, or restoring commands from logs, read and follow [Historical analyses](references/server-snapshot.md). Preserve records at source or an explicitly authorized archive. Never infer parameters from results.
 - **Environment** — Before running analyses or diagnosing dependencies, read and follow [Environment checks and recovery](references/environment.md). Apply the same checks to the actual entry point.
+- **Python** — For Python stages, follow [Python stages](references/python.md). Verify the actual interpreter, imports and versions. Keep the entry point independent of the skill. Support terminal, IDE and notebook execution from another directory.
 - **Existing runner** — Before maintaining an integrated workflow, read and follow [Tool reference](references/tools.md). Use `scripts/analysis_workflow.py` only for explicitly authorized maintenance of existing runner workflows. See the compatibility rules below.
 - **Host integration** — See [Host integration](references/agents.md) for installation, invocation, backend paths, and client acceptance checks.
 
