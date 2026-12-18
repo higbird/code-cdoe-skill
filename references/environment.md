@@ -21,9 +21,11 @@ In the failing execution environment, record R.home(), R.version.string, .libPat
 
 Add the minimum diagnostic evidence to the existing README: the interpreter and startup command, active libraries, package status and relevant original errors, attempted recovery and recheck results, and any remaining specific operations. Mark unverified execution conditions as "not verified"; a status summary is not the original error. Report completed organization separately from blocked analysis.
 
+The agent maintains these records in `readme.md` separately from script execution. Preflight may emit technical status and errors to the console, but `code.txt` must not generate descriptive documents or modify the README. Keep diagnostic reports and logs out of stage data and image directories; preserve necessary original failure evidence at its source or an explicitly authorized archival location.
+
 ## Executable R preflight
 
-Before analysis code in `code.txt`, source `scripts/r_environment.R` from the loaded skill installation and call require_r_environment. An existing equivalent project preflight may be reused. Resolve skill_root from the loaded location and pass it to the entry point through an explicit argument or environment variable. Do not copy auxiliary code into `input/src/` or use hard-coded machine paths. For a standalone delivery without access to the skill tools, include the required preflight logic in `code.txt` and document dependencies and execution in `readme.md`.
+For standalone stages, embed the necessary check and require functions from `scripts/r_environment.R` in `code.txt` or use equivalent self-contained checks. Avoid installation code or runtime dependence on the skill directory. Document dependencies in `readme.md`. For existing integrations that require the skill, pass its loaded location explicitly as skill_root. Only those integrations may source the helper as below. Do not create `input/src/` or hard-code machine paths.
 
 ```r
 source(file.path(skill_root, 'scripts', 'r_environment.R'))
@@ -42,6 +44,19 @@ The default check does not access the network or create directories; package loa
 - No lockfile and installation authorized: create a specified project or user library and call install_missing_r_packages(packages, library, repos) with the same R and an explicit repository. Request only missing packages and their required dependencies. Dependency resolution may introduce other versions; this function is not a version-restoration tool and offers no rollback on failure. Before delivery across machines, verify required versions and the environment and document them in `readme.md`. Maintain existing lockfiles; create a new one only when the user explicitly requests it, not by default for each stage.
 - Installed package fails to load or has a version conflict: diagnose from the original error. If needed and authorized, create a new isolated environment rather than reinstalling without evidence. Report network, mirror, system-library, and compiler errors separately. Do not automatically change sources or remove installation locks.
 - Offline: reuse a compatible, verified cache. Without one, report the blocker. renv does not install R itself or all system dependencies. A container or remote environment may be proposed for complex system requirements, but do not deploy, upload, or incur costs by default.
+
+## Portable execution
+
+- Resolve local data and output paths from the saved script. Use the innermost source file in R, then the command line script path for Rscript. A saved RStudio editor path may be used for interactive selections when it matches this module. If ambiguous, prompt for the script or fail clearly. Never silently use an unrelated working directory. Avoid changing the caller's directory or workspace. Create a missing output directory when appropriate.
+- Keep `code.txt` directly executable. Document `source(file.choose(), encoding = "UTF-8")` for a standalone R entry point that resolves its own path, and `Rscript "/path/to/code.txt"`. Provide a console fallback when an editor treats TXT as plain text. Keep host integrations optional. Verify the configured project launcher where required without making it a mandatory file for a detached copy.
+- When verification is authorized, copy only the stage to a clean unrelated path with spaces and, where supported, Unicode. Start with empty output. Check for escaping links and hidden dependencies. Run from another directory, inspect exit status, new data, plots, required labels and input integrity, and compare with references at appropriate tolerances. Test RStudio separately if requested. A simulated session or Rscript source call alone cannot establish IDE support. Do not overwrite prior results to test relocation.
+
+## Large inputs
+
+- For plotting or downstream stages, prefer validated result tables containing all required records, identifiers, columns, units and metadata. Document upstream versions, transformations, scope and limits. Do not sample, alter precision, or replace raw inputs needed for full reproduction. Retain companion files.
+- Estimate bytes, space, transfer constraints and authorization. Use lossless compression or streamed/chunked reads when appropriate and verify the reader. Do not create large copies or transfer data without applicable approval.
+- For local reuse, prefer verified read-only links or explicit, overridable data roots. Check readability, version or checksum, expected schema and matching IDs. Never write through shared links. Record the source, verification and reconnection steps. Mark this mode as dependent on shared data.
+- For a standalone handoff, materialize required data in `input/` and test the detached copy. If this is infeasible, disclose the missing data and provide verified restore instructions. A pointer or an inaccessible shared path is insufficient. Never invent a portable result.
 
 ## Layout and validation
 

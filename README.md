@@ -6,11 +6,12 @@ A workflow specification for script-based scientific data analysis. Each indepen
 
 - Organize each independently runnable and verifiable analysis stage with four entries.
 - Keep analysis and its diagnostic or result plots together; use a separate layout for independent downstream analyses.
-- Store only data or valid data links in `input/`, execution code in `code.txt`, and documentation in `readme.md`.
-- Keep `output/` flat by default, without accumulating per-run directories.
+- Store only actual data or analytical images in `input/` and `output/`; valid input links are allowed.
+- Keep `code.txt` limited to analysis and visualization. The agent writes requested descriptions and interpretations separately in the stage's `readme.md` after inspecting the results.
+- Keep `output/` flat by default, without descriptive documents or accumulated per-run directories.
 - Protect raw data and preserve unrelated files and changes.
 - Run authorized analyses and check exit status, expected outputs, and relevant data content.
-- Avoid unnecessary summaries, reviews, logs, and agent work records.
+- Keep reports, explanatory summaries, and agent work records out of data and image directories.
 
 This skill governs workflow organization and validation. It does not replace statistical method selection, experimental design, domain interpretation, or scientific judgment.
 
@@ -18,7 +19,7 @@ This skill governs workflow organization and validation. It does not replace sta
 
 New stages run directly through `code.txt`; they do not require a runner, JSON configuration, auxiliary source directory, or persistent state. Copy the [synthetic example](assets/minimal/readme.md) and run `python code.txt` to generate a table and its plot.
 
-`scripts/analysis_workflow.py` retains file checks, protected output replacement, run receipts, dependency planning, and recovery interfaces for existing workflows the user has authorized maintaining. It requires Python 3.11+ and uses only the standard library. See the [compatibility tool reference](references/tools.md). Its `input/workflow.json`, `input/src/`, and `output/.analysis-state/` layout is not a template for new stages.
+`scripts/analysis_workflow.py` retains file checks, protected output replacement, run receipts, dependency planning, and recovery interfaces for existing workflows the user has authorized maintaining. It requires Python 3.11+ and uses only the standard library. See the [compatibility tool reference](references/tools.md). Its configuration and persistent-state layout does not meet the data-and-image-only four-entry layout; new or reorganized stages use direct `code.txt` execution.
 
 The runner does not isolate arbitrary script writes, keep all files atomically visible during replacement, or infer undeclared dependencies or scientific validity. Compatibility does not authorize migration, installation, or deletion of historical state.
 
@@ -29,9 +30,13 @@ The runner does not isolate arbitrary script writes, keep all files atomically v
 - Modify Bash, R, or Python scripts and regenerate affected results.
 - Repair tables or multi-panel figures and verify affected outputs.
 - Check consistency among documentation, code, parameters, and results.
-- Organize server or cluster snapshots: place actual inputs or links in `input/`, document external paths and access status in `readme.md`, and preserve results and associated software logs in `output/`. Recover `code.txt` from available scripts or logs. Organization alone does not authorize rerunning the analysis or guessing missing parameters.
+- [Organize server or cluster snapshots](references/server-snapshot.md) and recover supported commands from scripts or logs. Preserve original logs at source or an explicitly authorized archive. Record input locations and access in `readme.md`. Organization alone does not authorize reruns or guessing parameters.
 
 Concept explanations, paper reading, and local code questions do not require this layout.
+
+## Moving a stage
+
+Copy the complete four-entry folder. New stages keep the execution logic, confirmed parameters and required inputs together. In RStudio use `source(file.choose(), encoding = "UTF-8")` and select the stage's `code.txt`. The script resolves paths relative to itself. See [portable execution and large inputs](references/environment.md#portable-execution) for data shared between stages. A stage using external links needs the shared data or a verified local copy before it can run independently.
 
 ## Installation and invocation
 
@@ -61,6 +66,7 @@ code-cdoe-skill/
 ├── references/
 │   ├── tools.md
 │   ├── environment.md
+│   ├── server-snapshot.md
 │   └── agents.md
 ├── assets/minimal/
 └── tests/
@@ -87,10 +93,18 @@ Use code-cdoe-skill to check whether the README and code agree on FDR, covariate
 For server results such as `result.assoc` and `result.log`:
 
 ```text
-Use code-cdoe-skill to organize these server analysis files as input/, output/, code.txt, and readme.md. Keep actual inputs or links in input/, results and associated software logs in output/, and recover the supported execution logic in code.txt. Document input locations and access status, methods, parameters, versions, and the environment in readme.md. Organize only; do not rerun. Identify missing steps and parameters.
+Use code-cdoe-skill to organize these server analysis files as input/, output/, code.txt, and readme.md. Keep input data or links in input/ and result data and plots in output/. Preserve original software logs at their source, reference necessary evidence in readme.md, and recover the supported execution logic in code.txt. Document input locations and access status, methods, parameters, versions, and the environment in readme.md. Organize only; do not rerun. Identify missing steps and parameters.
 ```
 
 The agent reads and interprets the available records; the runner does not parse arbitrary software logs. Organization does not establish historical reproducibility, and incomplete logs may not support a complete executable entry point.
+
+For analysis, visualization, and a written interpretation:
+
+```text
+Use code-cdoe-skill to calculate group means from A.tsv, generate a bar chart, and describe the observed differences in readme.md after checking the outputs. Keep code.txt limited to analysis and plotting.
+```
+
+The agent inspects actual outputs and writes the interpretation. The script must never generate narrative, invoke a report writer, or edit `readme.md`. A TSV result table is data. Prose remains documentation even in a PDF or image. Plot titles, axes, legends, and value labels belong in the figure.
 
 ## Analysis stage layout
 
@@ -106,10 +120,10 @@ a/
 
 | Entry | Contents |
 |---|---|
-| `input/` | Actual input data or necessary valid data links. |
-| `code.txt` | The directly executable stage script and necessary execution parameters. |
-| `output/` | Results, plots, and necessary native software outputs generated by the stage script. |
-| `readme.md` | Data descriptions, methods and parameter explanations, software and package versions, dependencies, environment, and run instructions. |
+| `input/` | Actual input data or analytical images, or necessary valid links to them. |
+| `code.txt` | The directly executable analysis and visualization script, with necessary execution parameters and checks; no descriptive document generation. |
+| `output/` | Result data and analytical images generated by the stage script. |
+| `readme.md` | Data descriptions, methods and parameters, software and package versions, dependencies, environment, run instructions, and separately authored result interpretations. |
 
 ## License
 

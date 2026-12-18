@@ -1,25 +1,13 @@
 ---
 name: code-cdoe-skill
-description: Organize research analysis stages that can be run and checked independently with input/, output/, code.txt, and readme.md. Use to create or organize analysis modules, maintain Bash/R/Python scripts, rerun results, restore entry points from evidence, or repair figures. Analysis and its supporting plots can share a stage; independent downstream analyses need separate four-item layouts. Keep inputs limited to data, execution in one script, documentation in the README, and outputs concise. Protect raw data and verify actual execution. Do not create project structures for concept explanations, paper reading, or local code questions.
+description: Organize independently runnable and verifiable research stages with input/, output/, code.txt, and readme.md. Use to create or organize analysis modules, maintain Bash/R/Python scripts, rerun results, restore entry points from evidence, or repair figures. Analysis and supporting plots can share a stage; independent downstream analyses need separate layouts. Keep input/ and output/ limited to data and analytical images. code.txt performs analysis and visualization; the agent separately authors documentation and requested interpretation in readme.md. Protect raw data and verify actual execution. Do not create project structures for concept explanations, paper reading, or local code questions.
 ---
 
 # Lightweight Research Analysis Workflow
 
-Help researchers and small teams use coding agents for clearly organized data analysis that can be rerun and whose results are checked. Suitable for bioinformatics, statistical analysis, and other research tasks based primarily on scripts.
+Use this workflow to organize, run, and check script-based research analyses, including bioinformatics and statistics. Execution checks cannot establish experimental design, method suitability, or scientific interpretation.
 
-This skill covers project organization, execution constraints, and delivery checks. It does not independently establish the scientific basis for statistical method selection, experimental design, or domain interpretation. Successful execution does not replace scientific judgment.
-
-## Hosts and Paths
-
-The same skill supports Claude Code, Codex, and Hermes Agent. Use the host's file reading, editing, and terminal capabilities without relying on specific tool names, models, plugins, or client SDKs. Use the current project's environment. The optional runner requires Python 3.11+; confirm R, Bash, and analysis dependencies as the project requires.
-
-Use the directory of the currently loaded `SKILL.md` as `<skill>` and resolve `scripts/`, `references/`, and `assets/` from it. Do not treat the skill installation directory as the analysis project. The module root is the stage's four-item directory; `code.txt` resolves inputs and outputs from the working directory declared in the README. Quote paths containing spaces correctly for the current shell; do not assume the terminal uses Bash.
-
-Before execution, confirm that the terminal environment can access skill resources, the project, and the interpreter. Paths in remote environments, containers, or sandboxes may differ from those on the host that loaded the skill. If paths are unavailable, resolve resource mapping within the authorized scope before execution. If execution capabilities or permissions are missing, complete feasible checks and state which parts were not run. A description or successful loading is not evidence of successful execution. See [Host Integration](references/agents.md) for installation, invocation, and acceptance checks across the three hosts.
-
-## 1. Goals and Priorities
-
-Use the simplest approach that meets the task and retain the fewest files sufficient for it. Structure serves the analysis; do not create extra work solely for conventions, review, or reporting.
+## 1. Scope and authorization
 
 Subject to higher-priority instructions and permission boundaries, resolve tradeoffs in this order:
 
@@ -28,206 +16,139 @@ Subject to higher-priority instructions and permission boundaries, resolve trade
 3. Repeatable execution, necessary result provenance, and validation.
 4. Simple structure, concise file sets, and consistent naming.
 
-If a user-confirmed method has a clear problem, explain the evidence and implications. Do not silently substitute another method or present results from a questionable method as reliable conclusions.
+Choose the simplest adequate solution. Keep the fewest files consistent with required dependencies, data versions, validation, failure evidence, and requested deliverables. Do not create extra work for conventions or reporting.
 
-Fewer files do not justify omitting required dependencies, failure evidence, data versions, or validation. Keep explanations of data, methods, versions, environments, and necessary evidence in `readme.md`; place actual inputs and script products as specified in Section 3. The four-item top-level layout applies to new modules and directories the user explicitly asks to organize. Modifying, diagnosing, or rerunning an existing project does not authorize directory restructuring.
+Identify the objective, target directory, reference files, existing entry points, inputs, outputs, and environment. Start large projects with the README, input manifests, and a shallow listing. Inspect relevant headers, regions, and statistics. Avoid recursive raw-data scans, full table dumps, and unnecessary line counts. Perform full validation when scientifically required.
 
-## 2. Workflow
+Match actions to the request:
 
-### 2.1 Identify the Task and Current State
-
-Check the user's objective, target directory, specified reference files, existing entry points, input and output status, and project environment.
-
-For large projects, first read the README, existing input manifests, and a shallow directory listing. Locate only files needed for the current task. Do not default to recursively traversing raw data directories, printing entire large tables, or treating full-file line counts as inexpensive checks. Read headers, selected regions, and necessary statistics as needed; still perform full validation when scientifically required.
-
-Distinguish requests to create an analysis, modify implementation, rerun results, organize structure, or only explain and diagnose. Stay read-only for explanation or diagnosis. Make requested repairs or organizational changes within the corresponding authorization. For draft-only requests, provide the code or specification without running an analysis.
-
-"Organize the four-item layout" includes placing files and adapting an entry point supported by evidence under Section 3; it does not automatically authorize running the analysis. "Adapt a runnable entry point" requires connecting the execution logic and completing necessary preflight checks within the declared scope. "Run and generate results" also requires actual execution and result validation. Assess these separately under Section 6.
-
-Do not treat existing figures, caches, old results, or historical success records as evidence that the current code has passed validation. Existing changes belong to the user; preserve unrelated content.
-
-Results, logs, scripts, and partial inputs copied from a server or cluster form an existing analysis snapshot. Identify each file's role rather than treating the entire downloaded directory as input. An organization-only request does not default to deleting, renaming, rerunning, or regenerating existing results. Place files and restore an entry point supported by evidence under Sections 3-5. For a request to continue downstream analysis, reuse suitable existing results without incidental directory restructuring or upstream reruns.
-
-Clarify missing methods or parameters that affect scientific meaning before dependent computations; continue independent authorized work.
+- Explain or diagnose read-only. For drafts, provide code or specifications without running analysis. Do not create layouts for concept questions, paper reading, or local code explanations.
+- For new stages or explicit organization, use the four entries below. Organization includes placing files and adapting an entry point supported by evidence. Check it without starting the analysis unless execution is authorized.
+- For changes or reruns alone, keep valid layouts and entry points. Prefer minimal edits to the existing script and README. Preserve unrelated changes. Avoid incidental renaming, migration, splitting, or refactoring.
+- To run or regenerate results, execute the authorized steps and validate the current products. A preflight, dry run, or submitted job cannot satisfy that request.
 
 Honor existing valid approvals and obtain any separately required approval for charges, external uploads, installation, publication, or stage execution. An unmet approval blocks only dependent actions.
 
-### 2.2 Define Analysis Boundaries and Expected Products
+Protect raw data. Do not overwrite, delete, rename, or modify it without authorization. Write transformations to derived products. Classify files before placement. Preserve necessary execution evidence, unrelated files, and files with uncertain ownership or retention requirements. Do not reclassify or duplicate files to fill directories. Report unresolved constraints instead of forcing a layout or claiming completion.
 
-Define the question, input data, confirmed methods and key parameters, expected results, and necessary validation criteria. No separate plan file is required.
+## 2. Execution context and required references
 
-Set the analysis start and end points before determining required inputs. Distinguish existing upstream products, the current steps, and subsequent steps. Check existing intermediate products for format, required fields, sample correspondence, and verifiable provenance. If a product meets the current input requirements, an entry point may start from it; state any limits on verification of its upstream source or version. Missing raw inputs outside the scope must not block downstream work. If the user explicitly requests full reproduction from raw data, do not reduce that scope without authorization.
+Use the host's file and terminal capabilities in Claude Code, Codex, or Hermes Agent without assuming specific tools, models, plugins, or SDKs. Locate skill resources relative to the loaded `SKILL.md`. Keep the skill directory separate from the analysis project. Use the README's working directory and quote paths for the actual shell. Do not assume Bash is available.
 
-Block a dependent step only when an irreplaceable input, key parameter, or required step within the declared scope is missing and cannot be recovered through inspection. Distinguish unchecked items, verified absence, and permission or service errors. An unchecked environment is not evidence that execution is impossible. Continue authorized work independent of the blocker; assess completion under Section 6.
+Before execution, confirm the terminal can access the required skill resources, project, and interpreter. Resolve container, sandbox, or remote path differences within authorization. If access or capabilities are limited, complete feasible checks and report unexecuted work. Loading a skill does not prove it ran.
 
-Each four-item layout records one analysis stage with defined inputs, an analysis objective, and target products that can be run and checked independently: `code.txt` processes A in `input/` to produce B in `output/`, with the process explained in `readme.md`. A stage may contain necessary sequential computations. Do not create a separate layout for every function, command, intermediate file, or rerun.
+Apply every relevant guide, including when scenarios overlap:
 
-Computations, diagnostic plots, and result figures for the same stage may be combined. For example, basic single-cell processing, dimensionality reduction, clustering, and supporting QC and UMAP plots can share one `code.txt`. Differential expression and its result plots can also share one layout. A large number of figures or a palette adjustment does not automatically require splitting a stage.
+- **Historical runs** — Before organizing server or cluster snapshots, reconstructing historical steps, or restoring commands from logs, read and follow [Historical analyses](references/server-snapshot.md). Preserve records at source or an explicitly authorized archive. Never infer parameters from results.
+- **Environment** — Before running analyses or diagnosing dependencies, read and follow [Environment checks and recovery](references/environment.md). Apply the same checks to the actual entry point.
+- **Existing runner** — Before maintaining an integrated workflow, read and follow [Tool reference](references/tools.md). Use `scripts/analysis_workflow.py` only for explicitly authorized maintenance of existing runner workflows. See the compatibility rules below.
+- **Host integration** — See [Host integration](references/agents.md) for installation, invocation, backend paths, and client acceptance checks.
 
-Create a separate four-item layout when another analysis takes completed, independently reusable upstream results as input and needs independent execution and checking. Examples include functional enrichment after differential expression, pseudotime or cell communication analysis from a completed cell object, and COJO after GWAS. Organize each by its own inputs and target products. Downstream stages use upstream products or valid links in their own `input/`. Do not combine these independent stages into one large layout merely to reduce directories or fit everything into one script. A single script may itself contain independent analyses that should be separated.
+## 3. Stage boundaries and decisions
 
-### 2.3 Make Minimal Changes
+Define the question, start and end points, inputs, confirmed methods and key parameters, expected products, and validation criteria. No separate plan file is required.
 
-Prefer editing the existing entry point and README. Change only what is necessary for the current objective. Unless the user requests structural organization, avoid incidental renaming, directory migration, script splitting, or refactoring unrelated analyses.
+Distinguish existing upstream products, the current steps, and subsequent steps. Check existing intermediate products for format, required fields, sample correspondence, and verifiable provenance. If a product meets the current input requirements, an entry point may start from it; state any limits on verification of its upstream source or version. Missing raw inputs outside the scope must not block downstream work. If the user explicitly requests full reproduction from raw data, do not reduce that scope without authorization.
+
+Block only dependent work when inspection cannot recover a required input, parameter, or step within scope. Distinguish unchecked conditions, confirmed absence, permission errors, and service failures. Continue independent authorized work.
+
+One stage takes defined inputs to reusable results that can be run and checked independently. Combine necessary sequential computations and their diagnostic or result plots. Single-cell processing, dimensionality reduction, clustering, QC and UMAP plots may share a stage, as may differential expression and its plots. Do not split by function, command, intermediate, rerun, figure count, or palette change.
+
+Separate downstream analyses that take completed reusable results and require independent execution and checking, even when one script currently combines them. Examples include enrichment after differential expression, pseudotime or cell communication from a completed cell object, and COJO after GWAS. Give each its own four entries, using upstream products or valid links in its `input/`. Do not combine independent stages to reduce directories.
+
+### Reference methods and conflicts
+
+If a user-confirmed method has a clear problem, explain the evidence and implications. Do not silently substitute another method or present results from a questionable method as reliable conclusions.
 
 When fixing similar issues, first scan for affected occurrences within the requested scope. If the user asks to fix all such issues, cover every affected result and panel after the repair. Preserve specified reference methods and parameters. If the reference code is questionable, explain the issue first; do not copy known errors to obtain a consistent appearance.
 
-### 2.4 Execute and Validate
+Code alone cannot establish historical execution or intended methods. Resolve disagreements among code, configuration, README, and result descriptions using the current request, confirmed methods, and specified reference version. For example, verify whether FDR < 0.05 or P < 0.05 was intended before reconciling a discrepancy. Clarify missing or conflicting choices affecting scientific meaning before dependent computation. When authorized and intent is clear, correct the erroneous source, synchronize documentation, and rerun affected results if requested. For historical organization alone, document differences and preserve original records.
 
-When the task includes running an analysis or rerunning after changes, use the project's specified environment, working directory, and entry point declared in the README. Syntax checks, static parsing, and dry runs are preflight checks, not substitutes for actual execution.
+## 4. Four entries per new or organized stage
 
-Check exit status, products from the current run, and content correctness relevant to the task under Section 6. If long computations require a cluster, additional charges, or specific approval, complete feasible checks and state what remains unverified. Job submission is not computation completion.
+Use the specified directory itself as the stage root, e.g. `a/`. Otherwise a short numbered name such as `03_GWAS/` is fine. Keep exactly one lowercase `readme.md` alongside the entry point.
 
-For organization-only work on existing server analyses, check file placement, input references, execution wiring, available script or log evidence, and the README. Perform necessary static checks and preflight checks without analysis side effects on the adapted entry point; do not run the analysis solely to validate the entry point without authorization. Assess completion under Section 6; historical products do not establish successful reproduction.
+- `input/`: Only actual stage input data, analytical images, or necessary valid links to those inputs.
+- `code.txt`: Only the directly executable analysis and visualization script, with parameters, path handling, and checks required for execution.
+- `output/`: Only analytical data and images or plots generated by the stage script.
+- `readme.md`: Agent-authored documentation for data, methods and parameters, versions, dependencies, execution, provenance, validation limits, and requested interpretation.
 
-### 2.5 Deliver
+Classify files by purpose, not extension. Analytical data, including structured TSV, CSV, or TXT tables of results or summary statistics and serialized objects such as RDS, are allowed. A table format does not make narrative a data product. Narrative descriptions, standalone captions, interpretations, summaries, and reports are excluded from `input/` and `output/`, including images or PDFs whose primary content is prose. Plot titles, axes, legends, and data labels remain part of visualization.
 
-Deliver the requested code, documentation, or results with relevant validation evidence and unresolved limitations, using the criteria in Section 6.
+`code.txt` performs analysis and visualization only. It must not directly or indirectly assemble, render, generate, or write descriptive text or report files anywhere, write or update `readme.md`, or invoke a report writer or LLM to produce narrative. Essential execution comments, command help, errors, and dependency preflight messages remain allowed. Structured data written as text is analytical output, not narrative.
 
-## 3. Module Structure and Entry Points
+Keep both directories even when empty. Record unavailable inputs, their known locations and accessibility, or the absence of results in the README. Do not fill gaps with fake data, broken links, explanatory files, or unauthorized runs. Keep source code, configuration, execution logs, reports, temporary files, caches, and package libraries out of both directories. Never treat this stage's results as its inputs. A cleaned table can be an input to a later GWAS stage.
 
-When creating or organizing an analysis stage, keep four items at the module root and use lowercase `readme.md` for documentation. If the user specifies organization within `a/`, use `a/` directly as the stage root. Use separate four-item layouts for independent stages rather than combining them into a general orchestration module. If no directory is specified, short names with workflow numbers may be used:
+### Direct execution
 
-```text
-03_GWAS/
-├── input/
-│   ├── genotype.bed
-│   ├── genotype.bim
-│   ├── genotype.fam
-│   ├── pheno.tsv
-│   └── covar.tsv
-├── output/
-│   ├── assoc.tsv
-│   ├── sig.tsv
-│   ├── manhattan.pdf
-│   └── qq.pdf
-├── code.txt
-└── readme.md
-```
+Adapt existing analysis and helper logic into `code.txt` within scope, preserving algorithms and parameters. Make it run directly with the documented interpreter, e.g. `bash code.txt`, `Rscript code.txt`, or `python code.txt`. A command list to copy manually or a wrapper around `input/src/` is insufficient. See the [minimal example](assets/minimal/readme.md) for a table and its plot.
 
-- `input/`: Only actual input data for this stage or necessary valid data links.
-- `code.txt`: Only the directly executable stage script, with parameters, path handling, and checks required for execution.
-- `output/`: Only results, figures, and necessary native software products generated by the stage script.
-- `readme.md`: Central documentation for data, analysis methods and parameters, software and package versions, environment dependencies, and execution instructions, including target products, provenance, and validation limits.
+Do not create `input/src/`, `config.json`, `workflow.json`, `paths.md`, or separate environment reports. Keep executable parameters in the script or its command-line arguments. Keep the README for human readers. Pass execution settings directly to the script. Do not refactor existing workflow managers, packages, or required resources simply to fit the layout. If conversion is unsafe, explain why and which part remains incomplete.
 
-Keep `input/` and `output/` even when data or results are unavailable. If there are no local inputs, record input locations supported by evidence and their accessibility in `readme.md`; do not fill `input/` with explanatory files or fake data. Do not create `input/src/`, `config.json`, `workflow.json`, `paths.md`, or environment documentation files. Incorporate helper execution logic into `code.txt` and explanations into `readme.md`. The README is documentation for people; scripts need not parse Markdown as configuration.
+### Data paths and provenance
 
-`code.txt` must run directly with the interpreter declared in the README. Use `bash code.txt` when Bash is available, or `Rscript code.txt` or `python code.txt` for pure R or Python analyses. One entry point may perform the stage's necessary sequential processing and supporting visualization. Split independent downstream analyses under Section 2.2. Do not provide only commands for the user to copy manually or a wrapper that merely invokes scripts in `input/src/`.
+- New or reorganized stages must run after copying the folder alone, given documented software and packages. Resolve paths from the saved entry point, independent of the caller's directory. Keep helpers and confirmed parameters inside `code.txt`, record their provenance, and require no sibling, archive, external config, launcher, or installed skill by default. Respect existing project contracts and disclose exceptions.
+- For R support Rscript and RStudio. Follow [portable execution](references/environment.md#portable-execution) for script location, standalone preflight, and relocation checks. Document a working console command even when the editor treats `.txt` as plain text.
+- Document external or missing inputs in the README's Input section with purpose or filename, original path, source and location within it, verified local path or override, and access status. Mark unchecked access "unverified". Preserve software prefixes and check companion files.
+- Bundle actual required inputs. For very large data use the smallest scientifically sufficient, verified inputs for the agreed scope. If copying is costly, follow [large inputs](references/environment.md#large-inputs) and distinguish shared-data operation from an independent delivery. Never silently narrow scope or claim that external links travel with the folder.
+- A link does not pin a version. Retain explicit versions, checksums, other verification evidence, or suitable snapshots for historical reproduction.
+- Locate software through the configured environment. Centralize any required absolute installation paths separately from data paths.
 
-When organizing existing scripts, adapt the stage's execution logic into `code.txt` within the authorized scope. Preserve confirmed methods and parameters; do not rewrite analysis algorithms to standardize structure. For modification, diagnosis, or reruns without an organization request, retain existing valid entry points and layouts. This convention does not authorize refactoring existing workflow managers, package structures, or resources that must remain in place. If conversion to the four-item layout cannot be done safely, explain the affected scope and structural constraints.
+## 5. Environment and execution
 
-When organizing existing server analyses, first verify scripts associated with the run. If no usable script is available, recover verifiable execution logic from software logs, job standard output, or command records. Original logs are products of the corresponding script run and belong in `output/`. Merge data and method explanations from scripts or configuration into the README. Do not assume the current script is the historical execution version without checking; missing historical logs do not automatically invalidate the current script's use. First check whether hardcoded paths and missing intermediate files can be resolved by connecting known inputs; do not immediately substitute a placeholder that stops execution.
+Prefer the project's interpreter, venv, conda, renv, container, and lockfiles. Preserve and maintain required resources such as `.Rprofile`, `renv.lock`, `renv/`, and `.venv` in place. Document actual locations and use. Create new lockfiles, containers, or submission materials only when requested and explain exceptions. Do not promise unverified reproduction across environments.
 
-If logs or scripts cover only part of the historical steps, use Section 2.2 to determine whether they cover the stage's start and end points. Document missing upstream steps outside the scope in the README. If an irreplaceable input, parameter, or execution step remains missing within the scope, raise a specific error before the affected analysis starts. Record the missing item and recovery conditions in the README, and assess adaptation and execution under Section 6. Recovering a command does not authorize deletion, upload, or installation operations found in the original records.
+Follow [environment checks](references/environment.md) on the execution side. Verify the interpreter, startup configuration, required packages and external programs, permissions, and input/output access. For R, integrate `require_r_environment` from `scripts/r_environment.R` into the actual entry point or reuse an equivalent project preflight. Check `R.home()`, `.libPaths()`, versions, and loading errors. A fixed Rscript path does not fix the active libraries.
 
-Keep only one `readme.md` per stage, alongside the main entry point. Do not add module configuration or environment reports to record versions and environments. Prefer the project's configured environment or project-level environment location. Do not move, delete, or break existing tool-required resources such as `.Rprofile`, `renv.lock`, `renv/`, or `.venv` without authorization. Document their actual locations and use in the README. These are exceptions for preserving existing environments, not default grounds for creating extra files. Do not move package libraries or caches into `input/` or `output/`.
+Preserve original errors. Distinguish missing runtimes, packages absent from active libraries, load failures, version conflicts, and permission errors. Use the same interpreter and library configuration for checks, recovery, and analysis. Repair within authorization, recheck, and continue authorized execution when ready. When approval is required for installation, specify packages, sources, destination, and operation. Cite preserved evidence and record minimal diagnostics and unresolved dependencies in the existing README. Keep version inventories and environment explanations out of the script.
 
-Identify file roles before organization and preserve raw data and necessary execution evidence. Do not arbitrarily place original files with unclear ownership, separate retention requirements, or unrelated task roles into inputs or results; do not delete them to force the layout. If original files remain unresolved, report that accurately rather than claiming the four-item requirements are met.
+Keep thresholds, covariates, PC counts, windows, permutations, thread counts, and seeds synchronized between actual commands and documentation. Set and record seeds for sampling, splitting, permutation, bootstrap, and similar operations. State residual nondeterminism and use numerical tolerances where necessary. Seeds alone cannot guarantee identical results across hardware or parallel implementations.
 
-## 4. Inputs, Paths, and Reproducibility
+Once prerequisites pass, actually run all requested steps. Use the project's documented entry point, working directory, and environment. Protect results as below before writing. Check the exit status of the main process and called programs. If a cluster, cost, permission, or other prerequisite blocks execution, complete feasible checks and identify exactly what remains unverified.
 
-### Inputs and Paths
+## 6. Retain and update results safely
 
-- `input/` contains only actual stage input data and necessary valid data links. It excludes source code, configuration, data or environment documentation, stage results, and execution temporary files. Document external input locations and provenance directly in `readme.md`.
-- Module boundaries determine file roles. A cleaned table is an output of a cleaning module and may be an input to a GWAS module starting from cleaned data. A module that includes cleaning cannot label its own cleaned results as inputs. Do not duplicate files or change their roles to fill directories.
-- Do not overwrite, delete, rename, or modify the user's raw data without authorization. Write cleaning and transformations to derived products.
-- Resolve project data paths relative to the module directory or existing project root, and state the base in the README.
-- Prefer locating external software through the configured environment. If absolute installation paths are required, configure them centrally rather than scattering them throughout the script. Treat software installation paths separately from project data paths.
-- Small files may be copied between modules. Prefer links for large genotype files, sequencing files, or matrices; check that targets are accessible and will not be written to.
-- If links are unavailable, use a reference mechanism supported by the environment and document the location and source. Confirm before copying when significant storage or copy costs are involved and have not been authorized.
-- When organizing server snapshots, place small inputs that were actually used, are currently available, and are reasonable in size into `input/` without changing their content. For accessible large inputs, prefer links in `input/`. If links are unavailable, retain verified external references rather than forcing copies for directory consistency.
-- For inputs not downloaded, not currently found, or still located externally, centralize references supported by evidence in the Input section of `readme.md`. For each item, record its purpose or filename, original path, source script or log and a locatable position within it, verified local path or override mechanism, and current accessibility. Use "unverified" for unchecked accessibility; do not label it accessible. Record the input path, not the log's own path.
-- If only logs are available and no local inputs exist, still create `input/` and retain the information above in `readme.md`. Do not create fake data, empty data placeholders, or broken links. If an original record provides only a relative path and its working directory cannot be confirmed, preserve the path and mark "absolute path cannot be resolved." If logs provide no input location, write "cannot be confirmed from existing records" rather than guessing. Preserve filename prefixes required by the original software and check required companion files.
-- In `code.txt`, use paths relative to the declared project root for local inputs. Configure external input paths centrally and allow overrides through existing parameters or environment variables. Original server paths may serve only as defaults supported by provenance; check actual input accessibility before running. Overridable paths do not establish that the local execution environment is available.
-- A link to upstream output does not fix the input version. To reproduce historical results, retain explicit data versions, checksums or other verification information, or suitable snapshots.
+Keep results directly in `output/` by default. Include downstream data and intermediates with clear reuse value. Preserve and explain software-required structures only for analytical data or images. File count alone does not justify nesting. Do not add `runs/<date>/`, `runs/<run_id>/`, receipts, management state, or per-run copies.
 
-### Environment, Parameters, and Randomness
-
-Before running analysis, read [Environment Checks and Recovery](references/environment.md) and follow its procedure to confirm the actual interpreter, dependencies, permissions, and availability. For R analyses, integrate `require_r_environment` from `scripts/r_environment.R` into the actual entry point, or use an existing equivalent project preflight check. On failure, preserve the original error and follow the reference's recovery procedure to check the interpreter, startup configuration, active libraries, and required dependencies. Repair and recheck within existing authorization before resuming analysis. Record diagnostic evidence and unresolved dependencies in the existing README, distinguishing verified from unchecked prerequisites. Organization-only tasks do not authorize running analysis.
-
-Prefer reusing the project's venv, conda, renv, container, or lock files, and avoid arbitrary interpreter changes. Briefly record language runtimes, key software versions, and necessary dependencies in the README; continue maintaining existing environment files.
-
-Centralize version, dependency, and environment information in `readme.md`. Do not place version inventories or environment explanations in `code.txt`, or create environment configuration under `input/` or duplicate reports. Imports, dependency preflight checks, and path handling needed for execution remain part of the script. Use existing environment tools and lock files according to project conventions. When the user explicitly requests new lock files, containers, or reproduction materials for submission, work within that authorization and explain the structural exception. Do not promise reproduction across environments without verifying it.
-
-Maintain execution parameters in `code.txt` or the command-line parameters it accepts; do not add `config.json` or `workflow.json`. Document thresholds, covariates, PC counts, windows, permutation counts, thread counts, and random seeds in `readme.md`, keeping them synchronized with the actual script.
-
-Explicitly set and record seeds for random sampling, data splits, permutations, bootstrap, and similar steps. Fixed seeds do not guarantee bitwise identity across hardware and parallel implementations. Use numerical tolerances where needed and state uncontrolled nondeterminism.
-
-### Parameter Conflicts
-
-Code shows the execution logic it contains. It cannot alone prove what was historically executed or what should be executed.
-
-When the README, code, configuration, or result explanations conflict, check the current user request, confirmed methods, and specified reference version. If intent can be established, correct the erroneous source and synchronize documentation. Rerun affected results when the task includes rerunning. For organization-only work on historical analyses, record differences without altering historical logs or regenerating results. If intent is unclear and the difference affects scientific meaning, pause computations that depend on the decision and identify the specific conflict; continue other authorized work.
-
-For example, if the README states FDR < 0.05 and the code uses P < 0.05, check the user-confirmed testing criterion. Do not simply change the README to match the code to remove the conflict.
-
-When restoring historical analyses, first seek the original run script, complete commands in software logs, and job submission scripts, then check the README or configuration. Results provide supporting evidence only; do not use them to guess original parameters. Association with the same run matters more than a fixed source ranking. Check available job identifiers, output prefixes, paths, versions, and time records; timestamps alone do not prove association. If conflicting sources cannot be resolved, state the conflict and "cannot be confirmed from existing records." Do not assume a script is always more reliable than the actual execution log.
-
-## 5. Result Retention, Reuse, and Safe Updates
-
-### Useful Products
-
-`output/` retains only research results, downstream inputs, intermediates with clear reuse value, figures, and necessary native software outputs generated by the stage's `code.txt`. Keep files directly in this directory by default. Preserve directory structures required by the software and explain them in the README. Many figures or files do not automatically justify additional nesting.
-
-Do not create `runs/<date>/`, `runs/<run_id>/`, or other per-run directories. Do not accumulate complete copies of every run by default or add agent summaries, reviews, work records, run receipts, or management files such as `.analysis-state/`. Centralize version, environment, method, and process explanations in `readme.md`.
-
-For organization-only work with no existing results, `output/` may be empty; record the absence of existing or generated results in the README. Do not run unauthorized computations to fill a directory or present inputs as results. Distinguish statistically valid empty results from unrun or failed analyses using Section 6.
-
-When organizing existing analyses copied from a server or cluster, `output/` holds research results and the software logs, job standard output, and necessary error logs directly associated with that analysis. Put these logs in `output/`, without creating `logs/` or retaining them at the module root. For example:
-
-```text
-output/
-├── result.assoc
-└── result.log
-```
-
-Place only files confirmed to belong to the target analysis. Do not combine unrelated tasks or evidence from different runs. For filename conflicts, retain both files and distinguish them within `output/` using traceable run identifiers; do not overwrite either. Preserve original filenames for native software products and logs. Rename only for a confirmed conflict or user request, and document the mapping in the existing README. This rule does not require restructuring ordinary project log directories outside the task scope.
+Preserve original software logs, stdout, errors, and command records at source or an explicitly authorized archival location. Cite relevant evidence in the README. Software diagnostics may remain in runtime or temporary locations. Preserve failure evidence while diagnosis is incomplete. Do not introduce a logging system, log directories, or permanent diagnostic artifacts.
 
 Use short, identifiable names for new products, such as `assoc.tsv`, `sig.tsv`, and `manhattan.pdf`. Avoid repeating the module name or using ambiguous names such as `a.tsv` or `1.pdf`. Do not manage iterations with `new/fixed/final` or combinations of these labels.
 
 Follow the user's requirements and actual use when choosing figure formats. If unspecified, prefer whichever of PDF or PNG is suitable. Provide other formats as needed for editing or submission; do not generate batches of unused formats.
 
-### Multiple Datasets and Parameter Sets
+Reuse a parameterized entry point for matching methods and formats. Replace inputs sequentially only when old results need not be retained. Distinguish cohorts, batches, models, or parameter sets being compared with meaningful identifiers mapped to inputs and actual parameters, e.g. `assoc_discovery.tsv` and `assoc_replication.tsv`. Respect retention requirements. Avoid whole-project copies for routine repairs.
 
-Reuse code when methods and input formats match. Replacing only the input suits sequential tasks that do not need to retain old results. When a stage must compare multiple cohorts, batches, models, or parameter sets at once, distinguish them by scientifically meaningful filenames such as `assoc_discovery.tsv` and `assoc_replication.tsv`. Do not create history directories based on run dates or numbers.
-
-Identifiers must map to inputs and actual parameters. Code reuse must not overwrite results still needed for comparison. Prefer a shared entry point with explicit parameters for repeated comparisons; create new modules only for independent research tasks. Follow the user's version-retention requirements, and do not create whole-project copies for routine repairs.
-
-### Updating Existing Results
+### Safe replacement
 
 A rerun updates the stage's corresponding target products. Before overwriting, establish which results the run will generate and which result set must remain consistent. When protected replacement is needed, generate and validate products in a temporary location exclusive to the current run, then replace the final products. After success, clean up staging files and temporary recovery copies rather than retaining them as permanent `runs/` history. Do not empty all of `output/` at the start of each run or delete unrelated results or results still needed for comparison.
 
-Treat tables, figures, and corresponding software logs that need simultaneous updates as a group. Do not pair old logs with new results. Replacing multiple files one by one is not inherently atomic. Use a recoverable replacement approach when necessary to avoid presenting a mixture of old and new results. Keep temporary recovery copies only for valid products that may be replaced by this run, and clean them up after success.
+Treat data and plots that need simultaneous updates as a group, and associate cited execution evidence with the correct run. Do not pair old logs with new results. Replacing multiple files one by one is not inherently atomic. Use a recoverable replacement approach when necessary to avoid presenting a mixture of old and new results. Keep temporary recovery copies only for valid products that may be replaced by this run, and clean them up after success.
 
 On failure, preserve the last valid results and identify them as belonging to an older run. If an existing workflow cannot isolate outputs, first apply suitable protection and identify current-run products. State recovery and validation limits accurately; do not claim rollback guarantees that have not been implemented.
 
 Clean only temporary paths created for this run whose purpose has ended. Verify targets before deletion; do not bulk-delete user files based on keywords such as `tmp`, `old`, or `log` in filenames. Preserve necessary evidence while diagnosis is incomplete so cleanup does not obstruct it. After explicitly authorized deletion, check remaining files and state recovery conditions.
 
-## 6. Validation and Completion Criteria
+## 7. Validation and delivery
 
-Select checks for the task's scale and main failure risks. Additional review files are subject to the delivery scope and Section 7.
-
-Check these states separately as the user requires; none substitutes for the others:
+Assess the requested states separately. Completion requires all applicable criteria. Report unrun steps, partial products, blockers, and validation limits with the requested deliverables.
 
 - **Structure organization**: Files are placed appropriately, content is preserved, and references and accessibility are recorded accurately.
 - **Entry point adaptation**: Existing scripts are connected into valid execution logic for the declared scope, with paths, task selection, and dependency checks adapted. If static checks pass but execution has not occurred, state that without claiming successful execution.
 - **Actual execution**: Authorized steps have run, and exit status and failure information have been checked.
 - **Result validation**: Expected products and necessary content checks pass, with old results clearly distinguished from current results.
 
-Completion requires all requested states to satisfy their criteria; record unrun steps and unresolved blockers. A placeholder entry point does not satisfy adaptation, and result generation requires executed, validated products. Passing structure checks alone leaves execution unverified.
+A placeholder cannot satisfy adaptation. Distinguish valid empty results from unrun or failed analyses. Check execution wiring, paths, task selection, dependencies, and necessary static and preflight checks without analysis side effects for organization alone. Historical figures, caches, logs, and previous successes cannot establish current execution. For snapshots also apply the [historical checks](references/server-snapshot.md).
 
-For organization-only server snapshots, verify that placement did not change existing file content, referenced locations and accessibility are recorded accurately, entry point commands are supported by original records, and missing items and conflicts are marked. Do not default to repeated full scans of large files merely to confirm placement. Select necessary checks for the actual operations. The following execution requirements apply to parts that involve reruns or new analyses.
-
-### Execution and Products
+### Execution and products
 
 - Check errors from the main process and called programs. Do not report success after catching errors and continuing execution.
 - Confirm that the expected result set was generated by the current run, and check counts of missing, nonempty, and zero-byte files. Temporary output locations and before/after comparisons can help identify current products; timestamps alone do not establish correctness.
 - Identify valid empty results. For example, a header-only `sig.tsv` may be valid when no significant associations are found. Do not fabricate records to pass a nonempty-file check.
 - Old results not regenerated, partially checked subsets, and residual products from abnormal exits cannot establish complete success.
 
-### Data and Statistical Content
+### Data and statistical content
 
-Choose a small set of checks that can detect the main errors relevant to the task, for example:
+Select checks for the task's scale and main risks. Examples include:
 
 - Sample ID uniqueness, sample matching, group labels, and input/output sample counts.
 - Required columns, missing and infinite values, units, value ranges, and output structure.
@@ -244,13 +165,11 @@ Cover every affected panel when a repair affects multiple panels. Appearance-onl
 
 Passing checks does not establish that a research hypothesis is true or that scientific conclusions are confirmed. A successful run may still leave uncertainty in scientific interpretation.
 
-## 7. README and Necessary Records
+### Agent-authored README
 
-The README should let users understand the purpose, inputs, methods and parameters, environment and execution instructions, and results without reading the code.
+The README should let users understand the purpose, inputs, methods and parameters, environment and execution instructions, and results without reading the code. When interpretation is requested, the agent inspects actual analytical products and separately writes evidence-grounded descriptions, captions, and interpretation into the stage's `readme.md`; `code.txt` does not author or update it.
 
-State the start and end points covered by the entry point, reused upstream products, and provenance limits. In Run and Output, record the applicable status under Section 6, distinguish existing from current-run products, and describe missing items within their affected scope.
-
-Use these sections concisely when relevant; do not fill unrelated sections mechanically:
+Write only relevant sections. Explain the entry point's start and end points, reused products, and provenance limits. In Run and Output distinguish completed states, missing items and their scope, historical results, and current products. Cite original execution evidence.
 
 ```text
 Purpose: Analysis question and scope.
@@ -260,28 +179,24 @@ Run: Working directory, entry point command, software and package versions, requ
 Output: Core products and necessary interpretation, including valid empty results.
 ```
 
-For server snapshots, `readme.md` must also briefly record the following. In Input, distinguish local files, links, and inputs not downloaded; centralize key original server paths, sources, and access status. In Method, identify the existing script or log supplying commands or parameters. In Run, state the interpreter, working directory, overridable paths, and known missing dependencies. In Output, list core results and corresponding logs. For information that existing records cannot establish, write "cannot be confirmed from existing records." Do not guess or create a separate provenance report.
-
 Do not explain code line by line, copy entire terminal logs, or write agent reasoning, self-checks, change reports, or "task completed" statements.
 
 Do not generate `review.md`, `audit.md`, `summary.md`, `report.md`, `checklist.md`, `agent_log.md`, duplicate environment reports, or extra execution logs by default. This limits unnecessary new products; it does not authorize deleting existing files or waiving explicit delivery requirements.
 
-Prefer merging data descriptions, field definitions, parameter explanations, versions, environments, and necessary diagnostic evidence into `readme.md`. Native software logs are actual script products and may remain in `output/`; agent work records are not program products. If the user explicitly requests an independent review report, formal data dictionary, or reproduction materials for submission, deliver them for the specified purpose and location, and explain the explicitly requested structural exception. Do not extend all four-item layouts on that basis.
+Default explanatory prose belongs in `readme.md`, including data descriptions, field definitions, parameter explanations, versions, environments, minimal diagnostic evidence, and requested interpretation. Explicitly requested independent review reports, formal data dictionaries, or reproduction documents may be authored separately by the agent only at an explicitly named location outside `input/` and `output/`. They must never be generated by `code.txt` or its callees. This delivery exception does not extend every four-item layout.
 
-Distinguish program execution evidence from agent self-reports. Do not discard software logs, failure diagnostics, or necessary verification information merely because they are record files.
+### Before delivery
 
-## 8. Internal Checks Before Delivery
+For authorized portability validation, run a relocated copy with fresh output from another working directory. Check the products and input integrity. Distinguish static review, CLI, and actual IDE verification. Organization alone does not authorize computation.
 
-Confirm that task boundaries and reference methods were not changed without authorization, and raw data and unrelated changes are preserved. Establish the main entry point and environment. Complete the applicable checks under Section 6. Ensure the README matches actual methods and execution, outputs do not mix old and new results, and current temporary files are handled safely.
+Confirm scope, methods and reference versions, data protection, preservation of unrelated changes, actual environment, and agreement between the README and execution. Check for mixed result versions and remaining staging files after success.
 
-For new or organized stages, list top-level items including hidden items. Confirm `input/`, `output/`, `code.txt`, and `readme.md` are present; any other items must be existing environment metadata that must remain in place or explicitly requested exceptions. Check that `input/` contains only data or valid links, execution logic is centralized in `code.txt`, and explanations are in `readme.md`. Check that `output/` contains only stage script products, without default `runs/` history, management state, or agent records, and that staging files from successful runs have been removed. Missing inputs or logs-only snapshots do not justify omitting the four items.
+For new or organized stages list top-level items including hidden ones. Verify all four entries, even for logs-only snapshots. Allow only necessary existing environment metadata or explicitly requested exceptions. Inspect both data directories for prohibited content, including prose disguised as images. Check `code.txt` and its callees for narrative generation or README writes at any location. Verify evidence preservation and agent authorship of requested interpretation.
 
-## 9. Existing Runner Compatibility
+## 8. Existing runner compatibility
 
-New four-item layouts execute and check the stage directly through `code.txt`. Do not add configuration files, persistent execution state, or a multistage orchestrator by default. The [Minimal Example](assets/minimal/readme.md) uses one script to produce a table and supporting figures from input data, run with `python code.txt`.
+New stages run directly via `code.txt`. The optional Python 3.11+ standard-library runner's JSON configuration, dependencies, receipts, and recovery state apply only to existing authorized workflows. Even read-only runner checks need an existing contract. Do not create a contract, persistent state, or a multistage orchestrator just to use the tool.
 
-The repository retains `scripts/analysis_workflow.py` only for existing runner workflows whose continued maintenance the user explicitly authorizes. Its JSON configuration, stage receipts, dependency plans, and recovery state differ from the default layout for new stages. Tool availability does not justify creating `input/workflow.json`, `input/src/`, or `output/.analysis-state/`, or combining independent analysis stages for compatibility. Read-only checks also require an existing contract; do not create configuration merely to use a checker.
-
-Before maintaining an integrated workflow, read [Tool Reference](references/tools.md). Identify existing configuration, source code, output, and state locations; retain necessary dependencies and recovery capabilities; document actual differences in the README. The optional runner requires Python 3.11+ and uses the standard library. Do not automatically install environments, migrate layouts, or delete old receipts. If such a project must be organized into a new four-item layout, adapt the stage script within the corresponding authorization. Renaming directories alone does not meet the requirements.
+Follow [Tool reference](references/tools.md) before maintenance. Locate configuration, source, outputs, and state. Preserve dependencies, locks, receipts, and recovery capabilities. Document actual differences in the README. Do not automatically install, migrate, or discard state. Authorized conversion requires adapting analysis and visualization to a direct entry point. Renaming directories or retaining `output/.analysis-state/` cannot satisfy the four-entry requirements.
 
 The runner's plan, skip, or file-existence checks do not establish that the analysis ran in the current attempt. Incomplete configuration cannot reveal hidden dependencies or scientific criteria. After timeouts or incomplete recovery, first confirm that the original process and its child programs have stopped, then follow the tool reference; do not automatically release locks. Protected replacement covers only its declared scope. It does not isolate arbitrary script writes or guarantee atomic commits across the workflow or recovery after power loss. Set verification strength for large files according to actual reproduction requirements; do not automatically weaken it based on size or treat old checksums as current validation.

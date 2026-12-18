@@ -43,11 +43,13 @@ class PortabilityTests(unittest.TestCase):
                 self.assertTrue(all(path.is_file() for path in (project / "output").iterdir()))
 
             def invoke(*extra):
+                before_readme = (project / "readme.md").read_bytes()
                 command = [sys.executable, "-B", str(project / "code.txt"), *extra]
                 result = subprocess.run(
                     command, cwd=caller, env=environment,
                     capture_output=True, text=True, encoding="utf-8", timeout=60)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual((project / "readme.md").read_bytes(), before_readme)
                 assert_module_root()
                 return result.stdout
 
@@ -61,6 +63,8 @@ class PortabilityTests(unittest.TestCase):
             tree = ET.parse(project / "output/means.svg")
             labels = [node.text for node in tree.findall(".//{http://www.w3.org/2000/svg}text")]
             self.assertEqual(labels, ["Synthetic group means", "A", "3", "B", "7"])
+            with (project / "readme.md").open("a", encoding="utf-8") as documentation:
+                documentation.write("\nRequested interpretation: group B has a higher synthetic mean than group A; no scientific inference is supported.\n")
             before_output = {p.name: p.read_bytes() for p in (project / "output").iterdir()}
             invoke()
             self.assertEqual(before_output,
@@ -100,15 +104,18 @@ class PortabilityTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="example-input-") as temporary:
             project = Path(temporary) / "analysis project"
             shutil.copytree(SOURCE / "assets/minimal", project)
+            before_readme = (project / "readme.md").read_bytes()
             command = [sys.executable, "-B", str(project / "code.txt")]
             first = subprocess.run(command, capture_output=True, timeout=60)
             self.assertEqual(first.returncode, 0, first.stderr)
+            self.assertEqual((project / "readme.md").read_bytes(), before_readme)
             before = {p.name: p.read_bytes() for p in (project / "output").iterdir()}
             (project / "input/data.tsv").write_text(
                 "id\tgroup\tvalue\ns1\tA\t2\ns1\tB\t4\n", encoding="utf-8")
             invalid = subprocess.run(command, capture_output=True, timeout=60)
             self.assertNotEqual(invalid.returncode, 0)
             self.assertIn(b"id must be unique", invalid.stderr)
+            self.assertEqual((project / "readme.md").read_bytes(), before_readme)
             self.assertEqual(before, {p.name: p.read_bytes() for p in (project / "output").iterdir()})
 
 

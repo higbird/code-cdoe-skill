@@ -6,7 +6,9 @@ A single `code.txt` reads synthetic data, calculates group means, and generates 
 - Method: multiply each `value` by `scale`, then calculate the sample count `n` and arithmetic mean `mean` for each `group`. Results are sorted by group name. The SVG bar chart displays these same results.
 - Parameters: `--scale` defaults to `1` and must be finite and nonnegative; `--title` defaults to `Synthetic group means`; `--color` defaults to `#3568a8` and specifies the SVG bar fill color. Executable parameter definitions are in `code.txt`; their descriptions are in this file.
 - Software and environment: Python 3.11+, tested with Python 3.11.9. The script uses only the Python standard library and requires no third-party packages, installed Skill directory, or runner configuration. Prefer the project's existing Python environment.
-- Output: `output/summary.tsv` contains `group`, `n`, and `mean`; `output/means.svg` displays the group means. The default input produces `n=2, mean=3` for group A and `n=2, mean=7` for group B.
+- Output: `output/summary.tsv` is a result data table containing `group`, `n`, and `mean`; `output/means.svg` is a chart image displaying the group means. The default input produces `n=2, mean=3` for group A and `n=2, mean=7` for group B.
+
+Keep only data or images in `input/` and `output/`. `code.txt` performs analysis and visualization and must not directly or indirectly generate or write interpretations, narrative descriptions, reports, or `readme.md`. Data serialization, categorical data text, chart titles and labels, numeric annotations, command help, and error messages are legitimate. When the user requests an interpretation, the Agent inspects the generated data and figure and writes the requested paragraph separately in this stage's `readme.md`.
 
 Copy the entire `minimal` folder to a separate working directory and run:
 
@@ -28,4 +30,4 @@ To run from another working directory, provide the absolute path to `code.txt`. 
 
 The script creates `output/` at runtime; Git needs no placeholder for an empty directory. Repeated runs replace the same named outputs. Starting from the bundled example, successful runs produce only the two files above, without `runs/`, numbered run directories, or hidden state directories. The script does not remove unrelated existing files; check their origin and purpose before cleaning up historical outputs.
 
-`input/` contains only this stage's input data. This file records data sources, fields, parameters, versions, environment, and run instructions. An independent downstream analysis should have a separate stage layout and use this stage's outputs through its `input/`.
+This file records data sources, fields, parameters, versions, environment, run instructions, and any requested interpretation written by the Agent. An independent downstream analysis should have a separate stage layout and use this stage's outputs through its `input/`.
